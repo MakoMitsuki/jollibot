@@ -347,7 +347,9 @@ var rule_glam_rev_notif = new schedule.RecurrenceRule();
 	rule_glam_rev_notif.minute = 1;
 	rule_glam_rev_notif.second = 0;
 	var glam_rev_notif = schedule.scheduleJob(rule_glam_rev_notif, function(){
-		client.channels.cache.get(channel_staff_announce).send(`<@&${glamArtistPing}> **revision jolli-deadline for CC glamours is today**! If you already haven't, make sure to submit your work by the end of the day in the proofreader's channel and your glam's chara file in the glam folder so that the Photographers can finish work.`).catch(console.error);
+		client.channels.cache.get(channel_staff_announce).send(`<@&${glamArtistPing}> **revision jolli-deadline for CC glamours is today**! If you already haven't, make sure to submit your work by the end of the day in the proofreader's channel and your glam's chara file in the glam folder so that the Photographers can finish work.
+			\nThis marks the <@&${proofreaderPing}> soft deadline for CC articles. Everyone must have had one CC glamour proofread by today.
+			`).catch(console.error);
 	});
 
 // PROOF CC DEADLINE - 28TH EARLY MONTH
@@ -371,7 +373,9 @@ var rule_auth_hard_notif = new schedule.RecurrenceRule();
 	rule_auth_hard_notif.minute = 0;
 	rule_auth_hard_notif.second = 0;
 	var auth_hard_notif = schedule.scheduleJob(rule_auth_hard_notif, function(){
-		client.channels.cache.get(channel_staff_announce).send(`<@&${authorPing}> **hard jolli-deadline is today**. Make sure you have submitted your completed works by the end of the day.`).catch(console.error);
+		client.channels.cache.get(channel_staff_announce).send(`<@&${authorPing}> **hard jolli-deadline is today**. Make sure you have submitted your completed works by the end of the day.
+			\nThis marks the <@&${proofreaderPing}> soft deadline for general articles. Everyone must have had one article proofread by today.
+			`).catch(console.error);
 	});
 
 // AUTHOR HARD DEADLINE FEB 28TH
@@ -383,7 +387,9 @@ var rule_auth_hard_feb_notif = new schedule.RecurrenceRule();
 	rule_auth_hard_feb_notif.minute = 0;
 	rule_auth_hard_feb_notif.second = 0;
 	var auth_hard_feb_notif = schedule.scheduleJob(rule_auth_hard_feb_notif, function(){
-		client.channels.cache.get(channel_staff_announce).send(`<@&${authorPing}> **hard jolli-deadline for February is today**. Make sure you have submitted your completed works by the end of the day.`).catch(console.error);
+		client.channels.cache.get(channel_staff_announce).send(`<@&${authorPing}> **hard jolli-deadline for February is today**. Make sure you have submitted your completed works by the end of the day.
+			\nThis marks the <@&${proofreaderPing}> soft deadline for general articles. Everyone must have had one article proofread by today.
+			`).catch(console.error);
 	});
 
 // CC PHOTO HARD DEADLINE - LATE MONTH 1ST EXCEPT MARCH ISSUE -> 3RD MARCH
@@ -395,7 +401,9 @@ var rule_cc_photo_hard_notif = new schedule.RecurrenceRule();
 	rule_cc_photo_hard_notif.minute = 0;
 	rule_cc_photo_hard_notif.second = 0;
 	var cc_photo_hard_notif = schedule.scheduleJob(rule_cc_photo_hard_notif, function(){
-		client.channels.cache.get(channel_staff_announce).send(`<@&${photographerPing}> **hard jolli-deadline for Community Couture articles is today**. Make sure you have submitted all photography work for Community Couture articles by the end of the day.`).catch(console.error);
+		client.channels.cache.get(channel_staff_announce).send(`<@&${photographerPing}> **hard jolli-deadline for Community Couture articles is today**. Make sure you have submitted all photography work for Community Couture articles by the end of the day.
+			\nThis marks the <@&${qaPing}> soft deadline for CC articles. Everyone must have had one glam photo set checked by today.
+			`).catch(console.error);
 	});
 
 // CC PHOTO HARD DEADLINE MARCH (3rd)
@@ -407,7 +415,9 @@ var rule_cc_photo_hard_mar_notif = new schedule.RecurrenceRule();
 	rule_cc_photo_hard_mar_notif.minute = 0;
 	rule_cc_photo_hard_mar_notif.second = 0;
 	var cc_photo_hard_mar_notif = schedule.scheduleJob(rule_cc_photo_hard_mar_notif, function(){
-		client.channels.cache.get(channel_staff_announce).send(`<@&${photographerPing}> **hard jolli-deadline for the March Community Couture articles is today**. Make sure you have submitted all photography work for Community Couture articles by the end of the day.`).catch(console.error);
+		client.channels.cache.get(channel_staff_announce).send(`<@&${photographerPing}> **hard jolli-deadline for the March Community Couture articles is today**. Make sure you have submitted all photography work for Community Couture articles by the end of the day.
+			\nThis marks the <@&${qaPing}> soft deadline for CC articles. Everyone must have had one glam photo set checked by today.
+			`).catch(console.error);
 	});
 
 // PROOFREADING GENERAL DEADLINE - LATE MONTH 2ND
@@ -455,7 +465,9 @@ var rule_photo_hard_notif = new schedule.RecurrenceRule();
 	rule_photo_hard_notif.minute = 0;
 	rule_photo_hard_notif.second = 0;
 	var photo_hard_notif = schedule.scheduleJob(rule_photo_hard_notif, function(){
-		client.channels.cache.get(channel_staff_announce).send(`<@&${photographerPing}> **hard jolli-deadline for all articles is today**! Make sure you have submitted all photography work by the end of the day.`).catch(console.error);
+		client.channels.cache.get(channel_staff_announce).send(`<@&${photographerPing}> **hard jolli-deadline for all articles is today**! Make sure you have submitted all photography work by the end of the day.
+			\nThis marks the <@&${qaPing}> soft deadline for general articles. Everyone must have had three sets of photos from the general articles checked by today.
+			`).catch(console.error);
 	});
 
 // QA PHOTO DEADLINE - LATE MONTH 11TH
@@ -507,7 +519,9 @@ var rule_design_hard_notif = new schedule.RecurrenceRule();
 	rule_design_hard_notif.minute = 0;
 	rule_design_hard_notif.second = 0;
 	var design_hard_notif = schedule.scheduleJob(rule_design_hard_notif, function(){
-		client.channels.cache.get(channel_staff_announce).send(`<@&${designerPing}> **hard jolli-deadline is today**! Make sure you have submitted the PDFs of your completed designs for QA by the end of the day.`).catch(console.error);
+		client.channels.cache.get(channel_staff_announce).send(`<@&${designerPing}> **hard jolli-deadline is today**! Make sure you have submitted the PDFs of your completed designs for QA by the end of the day.
+			\nThis marks the <@&${qaPing}> soft deadline for designs. Everyone must have had one design QA'd by today.
+			`).catch(console.error);
 	});
 
 // QA DESIGN HARD DEADLINE - LATE MONTH 23RD
@@ -569,7 +583,8 @@ var rule_hol_design_hard_notif = new schedule.RecurrenceRule();
 	rule_hol_design_hard_notif.minute = 0;
 	rule_hol_design_hard_notif.second = 0;
 	var hol_design_hard_notif = schedule.scheduleJob(rule_hol_design_hard_notif, function(){
-		client.channels.cache.get(channel_staff_announce).send(`<@&${designerPing}> **hard jolli-deadline for the December issue is today**! Make sure you have submitted the PDFs of your completed designs for QA by the end of the day.`).catch(console.error);
+		client.channels.cache.get(channel_staff_announce).send(`<@&${designerPing}> **hard jolli-deadline for the December issue is today**! Make sure you have submitted the PDFs of your completed designs for QA by the end of the day.
+			\nThis marks the <@&${qaPing}> soft deadline for designs. Everyone must have had one design QA'd by today.`).catch(console.error);
 	});
 
 // HOLIDAY QA DESIGN HARD DEADLINE - DEC 18TH
@@ -706,7 +721,7 @@ const commands = [
 
 client.on('ready', () => {
  	console.log(`Logged in as ${client.user.tag}!`);
-	client.user.setPresence({activities: [{name: 'Eating Chickenjoy with Rice'}], status: 'online'});
+	client.user.setPresence({game: [{name: 'Eating Chickenjoy with Rice'}], status: 'online'});
 	console.log('Current state:', loadState());
 });
 
