@@ -194,7 +194,7 @@ var arrw_reminder = schedule.scheduleJob({month: monthsARRW, date: 1, hour: 12, 
 
 // ============================================= STAFF MEETINGS ========================================
 const earlyMeetingMonths = [ 1, 5, 8 ]; // february, june, sep
-const lateMeetingMonths = [ 3, 10 ]; // april, nov
+const lateMeetingMonths = [ 3 ]; // april, nov
 
 // EARLY
 var early_staff_mtg_start = schedule.scheduleJob({month: earlyMeetingMonths, date: second_sat_dates, dayOfWeek: 6, hour: 10, minute: 0, second: 0, tz: 'America/New_York'}, function(){
