@@ -520,7 +520,7 @@ var rule_design_hard_notif = new schedule.RecurrenceRule();
 	rule_design_hard_notif.second = 0;
 	var design_hard_notif = schedule.scheduleJob(rule_design_hard_notif, function(){
 		client.channels.cache.get(channel_staff_announce).send(`<@&${designerPing}> **hard jolli-deadline is today**! Make sure you have submitted the PDFs of your completed designs for QA by the end of the day.
-			\nThis marks the <@&${qaPing}> soft deadline for designs. Everyone must have had one design QA'd by today.
+			\nThis marks the <@&${qaPing}> soft deadline for designs. Everyone must have had four sets of designs QA'd by today.
 			`).catch(console.error);
 	});
 
@@ -584,7 +584,7 @@ var rule_hol_design_hard_notif = new schedule.RecurrenceRule();
 	rule_hol_design_hard_notif.second = 0;
 	var hol_design_hard_notif = schedule.scheduleJob(rule_hol_design_hard_notif, function(){
 		client.channels.cache.get(channel_staff_announce).send(`<@&${designerPing}> **hard jolli-deadline for the December issue is today**! Make sure you have submitted the PDFs of your completed designs for QA by the end of the day.
-			\nThis marks the <@&${qaPing}> soft deadline for designs. Everyone must have had one design QA'd by today.`).catch(console.error);
+			\nThis marks the <@&${qaPing}> soft deadline for designs. Everyone must have had four sets of design QA'd by today.`).catch(console.error);
 	});
 
 // HOLIDAY QA DESIGN HARD DEADLINE - DEC 18TH
