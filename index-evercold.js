@@ -72,7 +72,7 @@ schedule.scheduleJob({hour: 12, minute: 0, dayOfWeek: 5, tz: 'America/New_York'}
 
 const ccol_embed = {
 	"title": `Community Collection submissions for the next issue is now open!`,
-	"description": `Submit **up to FOUR of your best screenshots or FFXIV-related artworks** to be featured in the magazine. Remember that **modded screenshots/custom poses/NSFW are NOT allowed** to be submitted here.`,
+	"description": `Submit **ONE of your best screenshots or FFXIV-related artworks** to be featured in the magazine. Remember that **modded screenshots/custom poses/NSFW are NOT allowed** to be submitted here.`,
 	"color": 0x005f73
   }
 
