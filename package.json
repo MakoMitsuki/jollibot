@@ -18,7 +18,7 @@
   },
   "homepage": "https://github.com/MakoMitsuki/jollibot#readme",
   "dependencies": {
-    "discord.js": "^14.7.1",
+    "discord.js": "^14.28.1",
     "dotenv": "^16.0.3",
     "node-fetch": "^2.6.9",
     "node-schedule": "^2.1.1"

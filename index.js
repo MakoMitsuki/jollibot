@@ -1,5 +1,5 @@
 require('dotenv').config();
-const { REST, Routes, ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder } = require('discord.js');
+const { REST, Routes, ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder, MessageFlags } = require('discord.js');
 const CLIENT_ID = process.env.CLIENT_ID;
 const TOKEN = process.env.TOKEN;
 const schedule = require('node-schedule');
@@ -15,6 +15,7 @@ const client = new Client({
 const tenorAPI = process.env.TENOR_API_KEY;
 
 const { loadState, updateState } = require('./stateManager');
+const { startDbanner, resumeDbanner, handleDbannerButton } = require('./dbanner');
 
 /* ================================= SCHEDULE START ================================= */
 
@@ -190,6 +191,19 @@ var arrw_close = schedule.scheduleJob({month: monthsARRW, date: 19, hour: 0, min
 // ARRW EDITOR REMINDER - 1ST EARLY NORMAL
 var arrw_reminder = schedule.scheduleJob({month: monthsARRW, date: 1, hour: 12, minute: 30, tz: 'America/New_York'}, function(){
   client.channels.cache.get(channel_staff_announce).send(`<@&${staffEditorRole}> The next A Realm Reworn ping will go out on ${hammerTimeHelper(arrw_open.nextInvocation(), 'R')}. Make sure to check if the theme is set correctly with the \`/test-arrw\` command before then.`).catch(console.error); 
+});
+
+// ==================== DISCORD BANNER RAFFLE - 20TH OF EVERY MONTH ==================================
+const channel_dbanner = process.env.CHANNEL_DISCORD_BANNER;
+
+var dbbanner_notif = schedule.scheduleJob({date: 20, hour: 12, minute: 0, tz: 'America/New_York'}, async function(){
+	try {
+		const channel = await client.channels.fetch(channel_dbanner);
+		const started = await startDbanner((payload) => channel.send(payload));
+		if (!started) console.log('Banner raffle skipped: one is already running.');
+	} catch (error) {
+		console.error(error);
+	}
 });
 
 // ============================================= STAFF MEETINGS ========================================
@@ -704,6 +718,14 @@ const commands = [
 				required: true
 			}
 		]
+	},
+	{
+		name: 'test-dbanner',
+		description: '[STAFF DISCORD ONLY]'
+	},
+	{
+		name: 'when-dbanner',
+		description: '[STAFF DISCORD ONLY] When is the next Discord Banner monthly raffle.'
 	}
   ];
 
@@ -723,6 +745,7 @@ client.on('ready', () => {
  	console.log(`Logged in as ${client.user.tag}!`);
 	client.user.setPresence({game: [{name: 'Eating Chickenjoy with Rice'}], status: 'online'});
 	console.log('Current state:', loadState());
+	resumeDbanner(client);
 });
 
 // https://discord.js.org/docs/packages/discord.js/14.14.1/Events:Enum#/docs/discord.js/main/class/Client?scrollTo=e-messageReactionRemove
@@ -735,6 +758,7 @@ client.on('messageReactionRemove', (reaction, user) => {
 client.on('interactionCreate', async interaction => {
 	try {
 		if (!interaction.isChatInputCommand() && !interaction.isButton()) return;
+		if (interaction.isButton() && await handleDbannerButton(interaction)) return;
 
     if (interaction.commandName === 'urmom') {
         await interaction.reply('gay');
@@ -950,6 +974,31 @@ client.on('interactionCreate', async interaction => {
 			await interaction.reply(`**STOP RIGHT THERE!** You're not allowed to see that!`);
 		}
 	}
+
+	if (interaction.commandName === 'test-dbanner') {
+		if (interaction.guildId === staffDiscordId || interaction.guildId === testDiscordId) {
+			const started = await startDbanner(async (payload) => {
+				await interaction.reply(payload);
+				return interaction.fetchReply();
+			});
+			if (!started) {
+				await interaction.reply({ content: 'A raffle is already running.', flags: MessageFlags.Ephemeral });
+			}
+		} else {
+			await interaction.reply(`**STOP RIGHT THERE!** You're not allowed to see that!`);
+		}
+	}
+
+	if (interaction.commandName === 'when-dbanner') {
+		if (interaction.guildId === staffDiscordId || interaction.guildId === testDiscordId) {
+			const dbbannerstart = dbbanner_notif.nextInvocation();
+			await interaction.reply(`Your next scheduled monthly Discord Banner raffle is at ${hammerTimeHelper(dbbannerstart, 'F')} which is ${hammerTimeHelper(dbbannerstart, 'R')} from now.`);
+		}
+		else {
+			await interaction.reply(`**STOP RIGHT THERE!** You're not allowed to see that!`);
+		}
+	}
+
 
 	if (interaction.commandName === 'jollidance') {
 		await interaction.reply(`https://tenor.com/view/jollibee-chicken-joy-gif-26175242`);
